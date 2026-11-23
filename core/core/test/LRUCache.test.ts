@@ -1,4 +1,4 @@
-import { describe, test, expect } from '@jest/globals'
+import { describe, test, expect, jest } from '@jest/globals'
 import { LRUCache } from '../src/utils/LRUCache'
 
 describe('LRUCache', () => {
@@ -175,8 +175,10 @@ describe('LRUCache', () => {
       expect(cache.has('a')).toBe(false)
     })
 
-    test('maxSize = Infinity 应该不限制缓存大小', () => {
+    test('maxSize = Infinity 应该不限制缓存大小且走无重排快速路径', () => {
       const cache = new LRUCache<string, number>()
+      const internalMap = (cache as unknown as { cache: Map<string, number> }).cache
+      const deleteSpy = jest.spyOn(internalMap, 'delete')
 
       for (let i = 0; i < 1000; i++) {
         cache.set(`key${i}`, i)
@@ -185,6 +187,7 @@ describe('LRUCache', () => {
       expect(cache.size).toBe(1000)
       expect(cache.get('key0')).toBe(0)
       expect(cache.get('key999')).toBe(999)
+      expect(deleteSpy).not.toHaveBeenCalled()
     })
 
     test('get 不存在的键不应该影响 LRU 顺序', () => {

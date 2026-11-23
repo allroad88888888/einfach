@@ -19,7 +19,7 @@ export class LRUCache<K, V> {
    */
   get(key: K): V | undefined {
     const value = this.cache.get(key)
-    if (value !== undefined) {
+    if (value !== undefined && this.maxSize !== Infinity) {
       // 重新插入到末尾，标记为最近使用
       this.cache.delete(key)
       this.cache.set(key, value)
@@ -33,6 +33,11 @@ export class LRUCache<K, V> {
    * @param value 缓存值
    */
   set(key: K, value: V): void {
+    if (this.maxSize === Infinity) {
+      this.cache.set(key, value)
+      return
+    }
+
     // 如果 key 已存在，先删除（保证插入到末尾）
     if (this.cache.has(key)) {
       this.cache.delete(key)
