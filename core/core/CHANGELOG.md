@@ -1,5 +1,11 @@
 # @einfach/core
 
+## 0.4.1
+
+### Patch Changes
+
+- 反向依赖表改为弱引用并配合活跃订阅保活，使被 LRU 淘汰或已卸载无引用的派生 atom 可被 GC 回收；优化 LRUCache 在无容量上限模式下的读取热路径。
+
 ## 0.4.0
 
 ### Minor Changes

@@ -1,5 +1,12 @@
 # @einfach/utils
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @einfach/core@0.4.1
+
 ## 0.4.0
 
 ### Minor Changes
