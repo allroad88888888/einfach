@@ -1,3 +1,5 @@
+import type { BackDependenciesTable } from './backDependencies'
+import { createBackDependenciesTable, createListenersTable } from './backDependencies'
 import { createContinuablePromise } from './promise'
 import { isContinuablePromise, isPromiseLike } from './promiseUtils'
 import { storeAtom } from './storeAtom'
@@ -111,17 +113,14 @@ function pushReversed(stack: AnyAtom[], items: Iterable<AnyAtom>) {
   }
 }
 
-// getter 的活表边登记(反向边 + 依赖表条目确保),与旧实现逐字同序。
+// getter 的活表边登记(弱反向边 + 依赖表条目确保),与旧实现逐字同序。
 function registerEdge(
-  backDependenciesMap: WeakMap<AnyAtom, Set<AnyAtom>>,
+  backDependencies: BackDependenciesTable,
   dependenciesMap: WeakMap<AnyAtom, Map<AnyAtom, unknown>>,
   dep: AnyAtom,
   consumer: AnyAtom,
 ) {
-  if (!backDependenciesMap.has(dep)) {
-    backDependenciesMap.set(dep, new Set())
-  }
-  backDependenciesMap.get(dep)!.add(consumer)
+  backDependencies.addEdge(dep, consumer)
   if (!dependenciesMap.has(consumer)) {
     dependenciesMap.set(consumer, new Map())
   }
@@ -146,17 +145,13 @@ function buildReadOptions(handlers: {
 // 已知偏差(P3,接受):子集合按压栈时刻快照;旧版 live Set.forEach
 // 会访问遍历中新增的成员,快照不会——仅动态依赖在传播中扩张时可见。
 function runDependenciesChange(
-  backDependenciesMap: WeakMap<AnyAtom, Set<AnyAtom>>,
+  backDependencies: BackDependenciesTable,
   atomStateMap: WeakMap<AnyAtom, unknown>,
   readAtomInternal: (atomEntity: AnyAtom) => unknown,
   atomEntity: AnyAtom,
 ) {
-  const rootBack = backDependenciesMap.get(atomEntity)
-  if (!rootBack) {
-    return
-  }
   const stack: AnyAtom[] = []
-  pushReversed(stack, rootBack)
+  backDependencies.pushConsumersReversed(stack, atomEntity)
   while (stack.length > 0) {
     const depAtomEntity = stack.pop()!
     const currrnt = atomStateMap.get(depAtomEntity)
@@ -171,21 +166,18 @@ function runDependenciesChange(
     if (isPromiseLike(nextValue)) {
       continue
     }
-    const children = backDependenciesMap.get(depAtomEntity)
-    if (children) {
-      pushReversed(stack, children)
-    }
+    backDependencies.pushConsumersReversed(stack, depAtomEntity)
   }
 }
 
 export function createStore(): Store {
   let atomStateMap = new WeakMap<Atom<unknown>, unknown>()
 
-  let listenersMap = new WeakMap<Atom<unknown>, Set<() => void>>()
+  const listeners = createListenersTable()
   /**
-   * 谁依赖你-我自己更新值了-要通知谁
+   * 谁依赖你-我自己更新值了-要通知谁(弱引用反向边)
    */
-  let backDependenciesMap = new WeakMap<Atom<unknown>, Set<Atom<unknown>>>()
+  const backDependencies = createBackDependenciesTable()
 
   /**
    * for clean backDependencies
@@ -213,7 +205,7 @@ export function createStore(): Store {
   function clearDependencies<AtomType extends Atom<unknown>>(atomEntity: AtomType) {
     const dependencies = dependenciesMap.get(atomEntity)
     Array.from(dependencies?.keys() ?? []).forEach((depAtomEntity) => {
-      backDependenciesMap.get(depAtomEntity)?.delete(atomEntity)
+      backDependencies.removeEdge(depAtomEntity, atomEntity)
     })
     dependenciesMap.delete(atomEntity)
   }
@@ -300,7 +292,7 @@ export function createStore(): Store {
       }
       const live = !scratch.faulted
       if (live) {
-        registerEdge(backDependenciesMap, dependenciesMap, atom, atomEntity)
+        registerEdge(backDependencies, dependenciesMap, atom, atomEntity)
       }
       const nextValue = readDep(atom, scratch)
       if (live) {
@@ -530,7 +522,7 @@ export function createStore(): Store {
       const pending = Array.from(pendingMap)
       pendingMap.clear()
       for (const [atomEntity, prevState] of pending) {
-        runDependenciesChange(backDependenciesMap, atomStateMap, readAtomInternal, atomEntity)
+        runDependenciesChange(backDependencies, atomStateMap, readAtomInternal, atomEntity)
         const nextState = getAtomState(atomEntity)
         if (!Object.is(nextState, prevState)) {
           publishAtom(atomEntity)
@@ -540,31 +532,20 @@ export function createStore(): Store {
   }
 
   function publishAtom<Entity extends Atom<unknown>>(atomEntity: Entity) {
-    const listenerSet = listenersMap.get(atomEntity)
-    if (listenerSet) {
-      listenerSet.forEach((listener) => {
-        listener()
-      })
-    }
+    listeners.publish(atomEntity)
   }
 
   function subscribeAtom<Entity extends Atom<unknown>>(atomEntity: Entity, listener: () => void) {
     readAtom.call(atomEntity, atomEntity)
     flushPending()
-    if (!listenersMap.has(atomEntity)) {
-      listenersMap.set(atomEntity, new Set())
-    }
-    listenersMap.get(atomEntity)?.add(listener)
-    return () => {
-      listenersMap.get(atomEntity)?.delete(listener)
-    }
+    return listeners.add(atomEntity, listener)
   }
   const key = `store${++keyCount}`
 
   function clear() {
     atomStateMap = new WeakMap()
-    listenersMap = new WeakMap()
-    backDependenciesMap = new WeakMap()
+    listeners.clear()
+    backDependencies.clear()
     dependenciesMap = new WeakMap()
     // 异步 setter 把 flushPending 推迟到 .finally；clear() 不清 pendingMap
     // 的话，旧世界的待刷新条目会在 clear 之后触发 getAtomState /

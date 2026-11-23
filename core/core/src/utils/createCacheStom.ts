@@ -35,10 +35,12 @@ export function createCacheStom<
 
   return (...args: Args) => {
     const cacheKey = getCacheKey(...args)
-    if (!cache.has(cacheKey)) {
-      cache.set(cacheKey, options.createAtom(...args))
+    let cachedAtom = cache.get(cacheKey)
+    if (cachedAtom === undefined && !cache.has(cacheKey)) {
+      cachedAtom = options.createAtom(...args)
+      cache.set(cacheKey, cachedAtom)
     }
-    const newAtom = cache.get(cacheKey)!
+    const newAtom = cachedAtom!
 
     if (process.env.NODE_ENV === 'development') {
       newAtom.debugLabel = `${options?.debuggerKey}-${JSON.stringify(cacheKey)}`
