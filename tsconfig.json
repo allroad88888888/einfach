@@ -65,5 +65,11 @@
     {
       "path": "./core/solid-form/tsconfig.json"
     },
+    {
+      "path": "./core/vue/tsconfig.json"
+    },
+    {
+      "path": "./core/vue-form/tsconfig.json"
+    }
   ]
 }

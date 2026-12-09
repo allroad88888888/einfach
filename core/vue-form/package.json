@@ -1,0 +1,60 @@
+{
+  "name": "@einfach/vue-form",
+  "version": "0.1.0",
+  "description": "Atom-based form handling for Vue 3 with Einfach",
+  "type": "module",
+  "main": "./cjs/index.cjs",
+  "module": "./esm/index.mjs",
+  "typings": "./@types/index.d.ts",
+  "license": "MIT",
+  "author": "dol",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/allroad88888888/einfach.git",
+    "directory": "core/vue-form"
+  },
+  "homepage": "https://github.com/allroad88888888/einfach/tree/main/core/vue-form",
+  "bugs": {
+    "url": "https://github.com/allroad88888888/einfach/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "esm",
+    "cjs",
+    "@types",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=14.18.0"
+  },
+  "keywords": [
+    "einfach",
+    "vue",
+    "vue3",
+    "form",
+    "atom",
+    "antd-form-api"
+  ],
+  "dependencies": {
+    "@einfach/core": "workspace:*",
+    "@einfach/utils": "workspace:*",
+    "@einfach/vue": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30"
+  }
+}

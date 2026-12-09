@@ -39,7 +39,12 @@ type Easy = string | number | symbol | boolean | undefined | null
 export type Obj = { [key: string]: Easy | Obj | Easy[] } | (Obj | Easy)[]
 
 export function easySetIn<T extends object | object[]>(obj: T, path: NamePath, value: unknown) {
-  if (!path) {
+  if (
+    path === undefined ||
+    path === null ||
+    path === '' ||
+    (Array.isArray(path) && path.length === 0)
+  ) {
     return value as T
   }
   const propList = exprPath(path)

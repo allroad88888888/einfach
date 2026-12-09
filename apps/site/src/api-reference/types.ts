@@ -2,8 +2,10 @@ export type ApiPackageId =
   | 'core'
   | 'react'
   | 'solid'
+  | 'vue'
   | 'react-form'
   | 'solid-form'
+  | 'vue-form'
   | 'utils'
   | 'react-utils'
 

@@ -1,0 +1,61 @@
+{
+  "name": "@einfach/vue",
+  "version": "0.1.0",
+  "description": "Vue 3 atomic state with direct atom reads, derived state, async derived state, and command atoms",
+  "type": "module",
+  "main": "./cjs/index.cjs",
+  "module": "./esm/index.mjs",
+  "typings": "./@types/index.d.ts",
+  "license": "MIT",
+  "author": "dol",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/allroad88888888/einfach.git",
+    "directory": "core/vue"
+  },
+  "homepage": "https://github.com/allroad88888888/einfach/tree/main/core/vue",
+  "bugs": {
+    "url": "https://github.com/allroad88888888/einfach/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "esm",
+    "cjs",
+    "@types",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=14.18.0"
+  },
+  "keywords": [
+    "einfach",
+    "vue",
+    "vue3",
+    "atom",
+    "state-management",
+    "atomic-state",
+    "derived-state",
+    "async-derived-state",
+    "typescript"
+  ],
+  "dependencies": {
+    "@einfach/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30"
+  }
+}

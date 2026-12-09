@@ -284,7 +284,9 @@
     {
       "files": [
         "core/solid/**",
-        "core/solid-form/**"
+        "core/solid-form/**",
+        "core/vue/**",
+        "core/vue-form/**"
       ],
       "rules": {
         "react-hooks/rules-of-hooks": "off",

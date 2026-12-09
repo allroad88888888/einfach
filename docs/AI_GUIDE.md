@@ -15,7 +15,8 @@ inspectable dependency graph instead of state passed through component layers.
 | Atoms and stores without a UI framework | `@einfach/core` | `@einfach/core` |
 | React bindings | `@einfach/react` | `@einfach/react` |
 | Solid bindings | `@einfach/solid` | `@einfach/solid` |
-| React or Solid forms | `@einfach/react-form` or `@einfach/solid-form` | matching package |
+| Vue bindings | `@einfach/vue` | `@einfach/vue` |
+| React, Solid, or Vue forms | `@einfach/react-form`, `@einfach/solid-form`, or `@einfach/vue-form` | matching package |
 
 The React and Solid packages re-export Core APIs. Do not mix React and Solid bindings in the same application.
 

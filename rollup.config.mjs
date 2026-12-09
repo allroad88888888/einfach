@@ -44,6 +44,7 @@ const config = defineConfig({
     '@einfach/react',
     '@einfach/utils',
     '@einfach/solid',
+    '@einfach/vue',
     'react',
     'react-dom',
     'react/jsx-runtime',
@@ -51,6 +52,7 @@ const config = defineConfig({
     'solid-js',
     'solid-js/web',
     'solid-js/store',
+    'vue',
   ],
   treeshake: {
     moduleSideEffects: false,

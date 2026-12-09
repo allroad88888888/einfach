@@ -7,6 +7,8 @@ import { solidApiPackage } from './solid'
 import { solidFormApiPackage } from './solidForm'
 import type { ApiPackage } from './types'
 import { utilsApiPackage } from './utils'
+import { vueApiPackage } from './vue'
+import { vueFormApiPackage } from './vueForm'
 
 export type { ApiEntry, ApiPackage, ApiPackageId, ApiSection } from './types'
 
@@ -22,8 +24,10 @@ export const apiPackages: readonly ApiPackage[] = [
   coreApiPackage,
   reactApiPackage,
   solidApiPackage,
+  vueApiPackage,
   reactFormApiPackage,
   solidFormApiPackage,
+  vueFormApiPackage,
   utilsApiPackage,
   reactUtilsApiPackage,
 ]

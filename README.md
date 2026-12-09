@@ -27,6 +27,8 @@ TypeScript 优先的 atom 状态管理库。用小颗粒 source atom 表达事�
 | [@einfach/react-form](./core/react-form)   | ![npm](https://img.shields.io/npm/v/@einfach/react-form)  | React 表单处理                       |
 | [@einfach/solid](./core/solid)             | ![npm](https://img.shields.io/npm/v/@einfach/solid)       | Solid.js 绑定                        |
 | [@einfach/solid-form](./core/solid-form)   | ![npm](https://img.shields.io/npm/v/@einfach/solid-form)  | Solid.js 表单处理                    |
+| [@einfach/vue](./core/vue)                 | ![npm](https://img.shields.io/npm/v/@einfach/vue)         | Vue 3 绑定                           |
+| [@einfach/vue-form](./core/vue-form)       | ![npm](https://img.shields.io/npm/v/@einfach/vue-form)    | Vue 3 表单处理                       |
 
 ## 文档与演示站
 

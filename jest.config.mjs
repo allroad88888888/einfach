@@ -58,6 +58,8 @@ const jestConfig = {
     '^@einfach/react-form$': '<rootDir>/core/react-form/src',
     '^@einfach/solid$': '<rootDir>/core/solid/src',
     '^@einfach/solid-form$': '<rootDir>/core/solid-form/src',
+    '^@einfach/vue$': '<rootDir>/core/vue/src',
+    '^@einfach/vue-form$': '<rootDir>/core/vue-form/src',
     // CSS / asset imports become an inert object during jest runs so test
     // files that touch a component which `import './foo.css'` still load
     // without a parse error. Solid dialogs co-locate their styles next to
